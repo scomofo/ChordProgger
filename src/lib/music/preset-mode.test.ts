@@ -23,6 +23,19 @@ import { resolveQuality } from "./theory.ts";
 
 const { useCadence } = await import("./store.ts");
 
+it("keeps every named chart when saving more than 24", () => {
+  useCadence.setState({ saved: [] });
+  for (let i = 1; i <= 25; i++) {
+    useCadence.getState().setSaveName(`Chart ${i}`);
+    useCadence.getState().saveChart();
+  }
+  const { saved } = useCadence.getState();
+  assert.equal(saved.length, 25);
+  assert.equal(saved.at(-1)?.name, "Chart 1");
+  useCadence.getState().loadChart(saved.at(-1)!.id);
+  assert.equal(useCadence.getState().saveName, "Chart 1");
+});
+
 function preset(id: string) {
   const found = PRESETS.find((p) => p.id === id);
   assert.ok(found, `preset "${id}" exists`);
