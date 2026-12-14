@@ -223,7 +223,7 @@ export const useCadence = create<CadenceState>()(
           tempo: s.tempo,
           savedAt: Date.now(),
         };
-        set({ saved: [chart, ...s.saved].slice(0, 24) });
+        set({ saved: [chart, ...s.saved] });
       },
       loadChart: (id) => {
         const chart = get().saved.find((c) => c.id === id);
